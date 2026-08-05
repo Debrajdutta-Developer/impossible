@@ -1,0 +1,4 @@
+export type QualityLevel='low'|'medium'|'high';
+export type QualityProfile={level:QualityLevel;dpr:[number,number];particles:number;post:boolean;shadows:boolean;mobile:boolean;reducedMotion:boolean};
+export const getQuality=():QualityProfile=>{const mobile=matchMedia('(max-width: 760px), (pointer: coarse)').matches;const reducedMotion=matchMedia('(prefers-reduced-motion: reduce)').matches;const cores=navigator.hardwareConcurrency||4;const mem=(navigator as Navigator & {deviceMemory?:number}).deviceMemory||4;const low=mobile||cores<=4||mem<=4||reducedMotion;const level:QualityLevel=low?'low':cores>=8&&mem>=8?'high':'medium';return{level,dpr:low?[1,1.35]:level==='high'?[1,2]:[1,1.6],particles:low?450:level==='high'?1800:1000,post:!low,shadows:!low,mobile,reducedMotion};};
+export const hasWebGL=()=>{try{const c=document.createElement('canvas');return!!(c.getContext('webgl2')||c.getContext('webgl'));}catch{return false;}};
